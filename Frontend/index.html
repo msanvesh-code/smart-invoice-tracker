@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Invoice Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>     
+<body>
+    <main class="container">
+        <header class="header">
+            <div>
+                <h1>Smart Invoice Tracker</h1>
+                <p class="subtitle">Track Client Billing,Payment Status, and Due Dates</p>
+            </div>
+        </header>
+
+        <section class="stats-grid" aria-label="Invoice Summary">
+            <article class="card stat-card">
+                <span class="stat-label">Paid Revenue</span>
+                <strong id="paid-total" class="stat-value">₹0.00</strong>
+            </article>
+            <article class="card stat-card">
+                    <span class="stat-label">Pending Amount</span>
+                    <strong id="pending-total" class="stat-value">₹0.00</strong>
+            </article>
+            <article class="card stat-card">
+                <span class="stat-label">Overdue Invoices</span>
+                <strong id="overdue-count" class="stat-value">₹0.00</strong>
+            </article>
+        </section>
+        <section class="card form-section" aria-label="Add New Invoice">
+            <h2>New Invoice</h2>
+            <form id="invoice-form" class="invoice-form">
+                <div class="field">
+                    <label for="client-name">Client Name</label>
+                    <input id="client-name" name="client-name" type="text" placeholder="e.g Mahindra Redddy" required>
+                </div>
+                <div class="field">
+                    <label for="project-title">Project Title</label>
+                    <input id="project-title" name="project-title" type="text" placeholder="e.g Landing Page UI" required>
+                </div>
+                <div class="field">
+                    <label for="amount">Amount (₹)</label>
+                    <input id="amount" name="amount" type="number" step="0.01" min="0.01" placeholder="15000" required>
+                </div>
+                <div class="field">
+                    <label for="due-date">Due Date</label>
+                    <input id="due-date" name="due-date" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="status">Status</label>
+                    <select name="status" id="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Paid">Paid</option>
+                        <option value="Overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="fileld submit-field">
+                    <button type="submit" class="btn btn-primary">Add Invoice</button>
+                </div>
+            </form>
+            <p id="form-message" class="message" role="status"></p>
+        </section>
+
+        <section class="card table-section" aria-label="Invoices List">
+            <div class="tabel-toolbar">
+                <h2>Invoices</h2>
+                <div class="filter-group" role="group" aria-label="Filter by status">
+                    <button type="button" class="filter-btn active" data-filter="All">All</button>
+                    <button type="button" class="filter-btn" data-filter="Pending">Pending</button>
+                    <button type="button" class="filter-btn" data-filter="Paid">Paid</button>
+                    <button type="button" class="filter-btn" data-filter="Overdue">Overdue</button>
+                </div>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Project</th>
+                            <th>Amount</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-table-body">
+                        <tr>
+                            <td colspan="6" class="empty-row">Loading Invoices...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
